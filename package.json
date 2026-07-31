@@ -1,0 +1,13 @@
+{
+  "name": "lpl-live-copy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "手机端 LPL 实时对局阵容文字汇总 PWA",
+  "scripts": {
+    "dev": "npx vercel dev",
+    "test": "node --test tests/core.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

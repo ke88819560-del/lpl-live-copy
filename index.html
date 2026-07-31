@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="实时汇总 LPL 比赛战队、红蓝方与阵容，一键复制为文字。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LPL速记" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>LPL 对局速记</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">LIVE MATCH TEXT</div>
+        <h1>LPL 对局速记</h1>
+        <p>红蓝方、选手与英雄阵容，一键变成可复制文字。</p>
+      </div>
+      <button id="installButton" class="icon-button" type="button" aria-label="添加到主屏幕" title="添加到主屏幕">＋</button>
+    </header>
+
+    <section class="status-panel" aria-live="polite">
+      <div class="status-left">
+        <span id="statusDot" class="status-dot"></span>
+        <div>
+          <strong id="statusText">正在连接数据源…</strong>
+          <small id="updatedText">尚未更新</small>
+        </div>
+      </div>
+      <button id="refreshButton" class="secondary-button" type="button">刷新</button>
+    </section>
+
+    <section class="settings-bar" aria-label="刷新设置">
+      <label>
+        自动刷新
+        <select id="refreshInterval">
+          <option value="10000">10 秒</option>
+          <option value="15000" selected>15 秒</option>
+          <option value="30000">30 秒</option>
+          <option value="60000">60 秒</option>
+        </select>
+      </label>
+      <label class="toggle-label">
+        <input id="includePlayers" type="checkbox" checked />
+        <span>包含选手名</span>
+      </label>
+      <button id="demoButton" class="text-button" type="button">查看演示</button>
+    </section>
+
+    <main>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <div id="matches" class="matches" aria-live="polite"></div>
+
+      <section id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">LPL</div>
+        <h2>当前没有检测到 LPL 直播</h2>
+        <p>比赛开始后会自动出现；页面切回前台时也会立即刷新。</p>
+        <button id="emptyDemoButton" class="primary-button" type="button">用演示数据查看效果</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>非 Riot Games 官方产品。实时数据取决于赛事数据源的发布节奏。</p>
+    </footer>
+  </div>
+
+  <template id="matchTemplate">
+    <article class="match-card">
+      <div class="match-head">
+        <div>
+          <span class="live-badge">直播</span>
+          <span class="game-label"></span>
+          <h2 class="match-title"></h2>
+          <p class="series-line"></p>
+        </div>
+        <span class="source-badge">实时</span>
+      </div>
+
+      <div class="sides-grid">
+        <section class="side side-blue">
+          <div class="side-head">
+            <span>蓝色方</span>
+            <strong class="blue-team"></strong>
+          </div>
+          <ol class="blue-roster roster"></ol>
+        </section>
+
+        <section class="side side-red">
+          <div class="side-head">
+            <span>红色方</span>
+            <strong class="red-team"></strong>
+          </div>
+          <ol class="red-roster roster"></ol>
+        </section>
+      </div>
+
+      <div class="copy-panel">
+        <div class="format-switch" role="group" aria-label="复制格式">
+          <button class="format-button active" data-format="compact" type="button">紧凑</button>
+          <button class="format-button" data-format="full" type="button">完整</button>
+        </div>
+        <textarea class="copy-text" rows="8" readonly spellcheck="false"></textarea>
+        <div class="copy-actions">
+          <button class="copy-button primary-button" type="button">复制文字</button>
+          <button class="share-button secondary-button" type="button">分享</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
